@@ -1344,6 +1344,8 @@ def create_app(
             session_id=session_id,
             remote_addr=remote_addr,
             capabilities=list(hello.capabilities or []),
+            platform=hello.platform,
+            arch=hello.arch,
         )
         previous = await registry.register(conn)
         logger.warning(
@@ -1459,6 +1461,9 @@ def create_app(
                     ),
                     "session_id": c.session_id,
                     "remote_addr": c.remote_addr,
+                    "platform": c.platform,
+                    "arch": c.arch,
+                    "shell": "powershell" if c.platform == "windows" else "bash",
                     "state": "connected",
                 }
                 for c in connected

@@ -496,6 +496,9 @@ def _node_list_impl() -> str:
               "last_heartbeat": str (ISO 8601) | null,
               "session_id": str,
               "remote_addr": str,
+              "platform": "linux" | "darwin" | "windows" | null,
+              "arch": "amd64" | "arm64" | null,
+              "shell": "bash" | "powershell",
               "state": "connected"
             }
           ],
