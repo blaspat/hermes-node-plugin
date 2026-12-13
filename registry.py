@@ -148,6 +148,12 @@ class NodeConnection:
     # Capabilities the node advertised in `hello` (PROTOCOL §3.1). Used
     # to decide whether a call can use a chunked transfer.
     capabilities: list[str] = field(default_factory=list)
+    # OS/arch the node advertised in `hello` (PROTOCOL §3.1): "linux",
+    # "darwin", "windows" and "amd64"/"arm64". Callers pick the shell
+    # dialect from this — a Windows node runs PowerShell, a Unix node
+    # bash — so the command string is never translated server-side.
+    platform: str | None = None
+    arch: str | None = None
 
     def __post_init__(self) -> None:
         # ``last_heartbeat`` defaults to ``connected_at`` so a freshly
